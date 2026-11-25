@@ -1,0 +1,53 @@
+# Linear Search
+def linear_search(products, key):
+    for i in range(len(products)):
+        if products[i][0] == key:
+            return products[i]
+    return None
+
+
+# Binary Search
+def binary_search(products, key):
+    low = 0
+    high = len(products) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+
+        if products[mid][0] == key:
+            return products[mid]
+        elif products[mid][0] < key:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return None
+
+
+n = int(input("Enter number of products: "))
+products = []
+
+for i in range(n):
+    pid = int(input("Enter Product ID: "))
+    name = input("Enter Product Name: ")
+    products.append((pid, name))
+
+products.sort()
+
+key = int(input("Enter Product ID to search: "))
+
+print("\nLinear Search:")
+result = linear_search(products, key)
+
+if result:
+    print("Product Found:", result)
+else:
+    print("Product Not Found")
+
+print("\nBinary Search:")
+result = binary_search(products, key)
+
+if result:
+    print("Product Found:", result)
+else:
+    print("Product Not Found")
