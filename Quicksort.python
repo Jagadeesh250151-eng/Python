@@ -1,0 +1,28 @@
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    pivot = arr[len(arr) // 2]
+
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+
+    return quick_sort(left) + middle + quick_sort(right)
+
+
+n = int(input("Enter number of items: "))
+
+items = []
+
+for i in range(n):
+    size = int(input("Enter item size: "))
+    items.append(size)
+
+print("Original Item Sizes:")
+print(items)
+
+sorted_items = quick_sort(items)
+
+print("Sorted Item Sizes:")
+print(sorted_items)
