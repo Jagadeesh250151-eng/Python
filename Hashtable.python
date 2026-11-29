@@ -1,0 +1,45 @@
+
+class HashTable:
+    def __init__(self, size):
+        self.size = size
+        self.linear = [None] * size
+        self.quadratic = [None] * size
+
+    def hash_function(self, key):
+        return key % self.size
+
+    def linear_probing(self, key):
+        index = self.hash_function(key)
+        for i in range(self.size):
+            pos = (index + i) % self.size
+            if self.linear[pos] is None:
+                self.linear[pos] = key
+                return
+
+    def quadratic_probing(self, key):
+        index = self.hash_function(key)
+        for i in range(self.size):
+            pos = (index + i * i) % self.size
+            if self.quadratic[pos] is None:
+                self.quadratic[pos] = key
+                return
+
+    def display(self):
+        print("Hash Table (Linear Probing):")
+        for i in range(self.size):
+            print("Index", i, ":", self.linear[i])
+
+        print("\nHash Table (Quadratic Probing):")
+        for i in range(self.size):
+            print("Index", i, ":", self.quadratic[i])
+
+
+ht = HashTable(7)
+
+keys = [10, 20, 5, 15, 7]
+
+for key in keys:
+    ht.linear_probing(key)
+    ht.quadratic_probing(key)
+
+ht.display()
